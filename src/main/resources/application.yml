@@ -1,0 +1,73 @@
+server:
+  port: 8080
+
+# ─────────────────────────────────────────────
+#  gRPC Server Configuration
+#  Uses Netty via net.devh:grpc-spring-boot-starter
+# ─────────────────────────────────────────────
+grpc:
+  server:
+    port: 9090
+    # Enable reflection for tools like grpcurl / grpc-ui
+    reflection:
+      enabled: true
+
+# ─────────────────────────────────────────────
+#  Spring DataSource (H2 in-memory)
+# ─────────────────────────────────────────────
+spring:
+  application:
+    name: grpc-springboot-poc
+
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # H2 web console — http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        trace: false
+        web-allow-others: false
+
+# ─────────────────────────────────────────────
+#  Spring Actuator & Micrometer
+# ─────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+    export:
+      simple:
+        enabled: true
+
+# ─────────────────────────────────────────────
+#  Logging
+# ─────────────────────────────────────────────
+logging:
+  level:
+    com.example.grpcpoc: INFO
+    io.grpc: WARN
+    net.devh: WARN
+    org.springframework.web: WARN
