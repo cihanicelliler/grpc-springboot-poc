@@ -1,0 +1,6 @@
+grpc:
+  server:
+    port: 0  # random port for tests
+
+server:
+  port: 0   # random port for tests

@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpcpoc.proto";
+option java_outer_classname = "ProductProto";
+
+package product;
+
+// ─────────────────────────────────────────────
+//  Product Service — 5 CRUD RPCs
+// ─────────────────────────────────────────────
+service ProductService {
+  // Create a new product
+  rpc CreateProduct (CreateProductRequest) returns (ProductResponse);
+
+  // Retrieve a single product by ID
+  rpc GetProduct (GetProductRequest) returns (ProductResponse);
+
+  // Retrieve all products
+  rpc GetAllProducts (GetAllProductsRequest) returns (ProductListResponse);
+
+  // Update an existing product
+  rpc UpdateProduct (UpdateProductRequest) returns (ProductResponse);
+
+  // Delete a product by ID
+  rpc DeleteProduct (DeleteProductRequest) returns (DeleteProductResponse);
+}
+
+// ─────────────────────────────────────────────
+//  Domain message
+// ─────────────────────────────────────────────
+message Product {
+  int64  id          = 1;
+  string name        = 2;
+  string description = 3;
+  double price       = 4;
+  string category    = 5;
+  string created_at  = 6;
+}
+
+// ─────────────────────────────────────────────
+//  Request / Response messages
+// ─────────────────────────────────────────────
+message CreateProductRequest {
+  string name        = 1;
+  string description = 2;
+  double price       = 3;
+  string category    = 4;
+}
+
+message GetProductRequest {
+  int64 id = 1;
+}
+
+message GetAllProductsRequest {
+  // empty — returns all products
+}
+
+message UpdateProductRequest {
+  int64  id          = 1;
+  string name        = 2;
+  string description = 3;
+  double price       = 4;
+  string category    = 5;
+}
+
+message DeleteProductRequest {
+  int64 id = 1;
+}
+
+message ProductResponse {
+  bool    success = 1;
+  string  message = 2;
+  Product product = 3;
+}
+
+message ProductListResponse {
+  bool             success  = 1;
+  repeated Product products = 2;
+  int32            count    = 3;
+}
+
+message DeleteProductResponse {
+  bool   success = 1;
+  string message = 2;
+}
